@@ -5,7 +5,7 @@
 // Tajné (GitHub secret -> wrangler secret): BIRD_API_KEY
 // Databáza: binding DB (D1 "cizmar-rezervacie")
 
-const TYPY = ["Solo auto", "Motorsport"];
+const TYPY = ["Fotenie auta", "Motorsport"];
 const LIMITY = { meno: 80, email: 120, telefon: 30, auto: 120, typ: 20, miesto: 180, termin: 10, sprava: 3000 };
 const MAX_ZA_HODINU = 5;          // ochrana proti spamu z jednej IP
 const DNI_UCHOVAVANIA = 365;      // dopyty staršie ako rok sa mažú (Ochrana osobných údajov)
@@ -31,7 +31,7 @@ export default {
     if (!d.meno || !d.sprava || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
       return json({ error: "Vyplň meno, platný e-mail a správu." }, 422, cors);
     }
-    if (!TYPY.includes(d.typ)) d.typ = "Solo auto";
+    if (!TYPY.includes(d.typ)) d.typ = "Fotenie auta";
     if (d.termin && !/^\d{4}-\d{2}-\d{2}$/.test(d.termin)) d.termin = "";
 
     const ip = request.headers.get("CF-Connecting-IP") || "";
