@@ -45,6 +45,7 @@ zmeň ju vo všetkých `.html` súboroch.
 ## Instagram
 
 Odkaz na Instagram sa mení na **jednom mieste**: na začiatku `docs/assets/js/photos.js`
+(pri automatickom spracovaní fotiek sa zachová)
 
 ```js
 window.INSTAGRAM = "https://www.instagram.com/tvojnick/";
@@ -69,17 +70,22 @@ Embed sa načíta až pri priblížení ku sekcii Kontakt (IntersectionObserver)
 Ak sa kalendár nezobrazí, v karte je odkaz na otvorenie v novom okne.
 Kalendár je zámerne kompaktný — na desktope má vnútorný posuv.
 
-## Výmena ukážkových fotiek
+## Pridávanie fotiek (jednoducho, aj z mobilu)
 
-Teraz sú na webe **ukážkové fotky z Unsplash, nie moje**. Treba ich vymeniť za vlastné:
+Fotky sa **nepridávajú do kódu**. Stačí ich nahrať do priečinka `fotky/` na GitHube:
 
-1. Nahraj fotky do `docs/assets/img/` (napr. `auto-01.jpg`), ideálne JPG/WebP do 2200 px.
-2. V `docs/assets/js/photos.js` prepíš pri každej fotke `src`, `alt`, `title`, `place` a `type`
-   (`exterier`, `interier`, `motorsport`, `detail`).
-3. `shape`: `wide` = široká (2 stĺpce), `tall` alebo `third` = 1 stĺpec.
-   Mriežka najlepšie sedí v poradí: wide, tall / third, third, third / tall, wide / wide, tall.
-4. Hero fotka a pás s Lamborghini sú priamo v `docs/index.html` (hľadaj `unsplash`).
-5. Po zmene zvýš `?v=1` pri CSS/JS v `index.html`.
+- `fotky/exterier/`, `fotky/interier/`, `fotky/motorsport/`, `fotky/detaily/`
+- `fotky/uvod.jpg` = veľká fotka na úvodnej stránke
+
+Na GitHube otvor priečinok → **Add file → Upload files** → **Commit changes**.
+GitHub Actions potom sám fotky zmenší, odstráni z nich GPS polohu, zapíše ich do
+`docs/assets/js/photos.js` a nasadí web (cca 1–2 minúty). Názov súboru je popis
+pod fotkou, za ` - ` je miesto: `BMW M3 E46 - Štrbské Pleso.jpg`.
+Podrobný návod je v [fotky/README.md](fotky/README.md).
+
+Kým v `fotky/` nie je žiadna fotka, web ukazuje ukážkové fotky z Unsplash.
+Po nahraní vlastných fotiek zmaž z HTML stránok riadok
+`<meta name="robots" content="noindex">`, aby ťa našiel Google.
 
 ## Archív
 

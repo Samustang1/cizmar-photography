@@ -38,9 +38,9 @@
     li.className = p.shape || "wide";
     li.dataset.type = p.type;
     li.innerHTML = `<button type="button" class="shot" data-i="${i}" aria-label="Zväčšiť: ${p.alt}">
-        <img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async"
+        <img src="${p.thumb || p.src}" alt="${p.alt}" loading="lazy" decoding="async"
              onerror="this.onerror=null;this.src='assets/img/placeholder.svg';">
-        <span class="shot__cap"><b>${p.title}</b><span>${labels[p.type] || ""}, ${p.place}</span></span>
+        <span class="shot__cap"><b>${p.title}</b><span>${[labels[p.type], p.place].filter(Boolean).join(", ")}</span></span>
       </button>`;
     grid.appendChild(li);
   });
@@ -73,9 +73,9 @@
   const show = i => {
     cur = (i + visible.length) % visible.length;
     const p = photos[visible[cur]];
-    img.src = p.src.replace(/w=\d+/, "w=2200");
+    img.src = p.src.includes("unsplash.com") ? p.src.replace(/w=\d+/, "w=2200") : p.src;
     img.alt = p.alt;
-    cap.textContent = `${p.title}, ${p.place}   ${cur + 1} / ${visible.length}`;
+    cap.textContent = `${[p.title, p.place].filter(Boolean).join(", ")}   ${cur + 1} / ${visible.length}`;
   };
   grid.addEventListener("click", e => {
     const b = e.target.closest(".shot"); if (!b) return;
@@ -127,6 +127,14 @@
       status.classList.add("is-err");
     } finally { btn.disabled = false; }
   });
+
+  /* upozornenie na ukážkové fotky ukáž len kým sú na webe fotky z Unsplash */
+  const hasSample = photos.some(p => /unsplash\.com/.test(p.src));
+  document.querySelectorAll(".js-sample-note").forEach(n => { n.hidden = !hasSample; });
+
+  /* vlastná úvodná fotka (fotky/uvod.jpg) */
+  const heroImg = $(".hero__img img");
+  if (heroImg && window.HERO) heroImg.src = window.HERO;
 
   /* Instagram: odkaz sa nastavuje v photos.js (window.INSTAGRAM) */
   const ig = (window.INSTAGRAM || "").trim();

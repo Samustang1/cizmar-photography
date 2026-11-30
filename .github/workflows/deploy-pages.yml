@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "fotky/**"
+      - "tools/spracuj_fotky.py"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -26,6 +28,30 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Spracovať nové fotky
+        run: |
+          pip install --quiet pillow pillow-heif
+          python tools/spracuj_fotky.py
+
+      - name: Uložiť spracované fotky do repa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add docs/assets/img/fotky docs/assets/js/photos.js
+          if git diff --cached --quiet; then
+            echo "Žiadne nové fotky."
+          else
+            git commit -m "Automaticky spracované fotky"
+            git push
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

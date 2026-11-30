@@ -17,11 +17,13 @@
 - `docs/*.html` — viacstránkový web „Betón“: index, fotky (galéria; praca.html je presmerovanie), o-mne, sluzby, kontakt, ochrana-osobnych-udajov, podmienky-fotenia (hlavička/pätička sú v každom súbore)
 - Fotenie trvá max 1 h, celkový čas a cena závisia od lokality (cesta)
 - `docs/assets/css/beton.css`, `docs/assets/js/beton.js` — assety
-- `docs/assets/js/photos.js` — zoznam fotiek a odkaz na Instagram (window.INSTAGRAM)
+- `fotky/<kategoria>/` — sem sa nahrávajú fotky; workflow spustí `tools/spracuj_fotky.py`, ktorý vytvorí `docs/assets/img/fotky/` a prepíše `docs/assets/js/photos.js` (zachová window.INSTAGRAM) a commitne to ako github-actions[bot]
+- `docs/assets/js/photos.js` — generovaný zoznam fotiek + Instagram; ručne needitovať zoznam fotiek
 - `archive/*` — staršie verzie (nepublikujú sa), posledná `archive/portfolio-v6-photofirst`
 - `TEXTY-NA-PREPIS.md` — šablóna textov na prepis
 
 ## Poznámky
+- Pred pushom spraviť `git pull --rebase`, workflow môže pridať vlastný commit so spracovanými fotkami.
 - Cache-busting cez `?v=N` na CSS/JS; po zmene assetu zvýšiť `N`.
 - Formulár odosiela cez FormSubmit AJAX (viď `docs/v2/kontakt.html`).
 - Pri commite sa hlási `LF will be replaced by CRLF` — neškodné.
