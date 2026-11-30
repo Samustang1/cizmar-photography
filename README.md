@@ -23,7 +23,8 @@ Svetlý betón, grafit a asfalt. Fotky sú hlavná vec, okolo nich je pokojný r
 ```
 docs/
 ├─ index.html                      # úvod: hero, vybraná práca, CTA
-├─ praca.html                      # celé portfólio s filtrom a lightboxom
+├─ fotky.html                      # samostatná galéria všetkých fotiek (filter, lightbox)
+├─ praca.html                      # presmerovanie na fotky.html (stará adresa)
 ├─ o-mne.html
 ├─ sluzby.html                     # služby, dĺžka fotenia (max 1 h + cesta), priebeh
 ├─ kontakt.html                    # kalendár, formulár, identifikačné údaje
@@ -40,6 +41,17 @@ docs/
 
 Hlavička a pätička sú na každej stránke rovnaké. Keď meníš menu alebo pätičku,
 zmeň ju vo všetkých `.html` súboroch.
+
+## Instagram
+
+Odkaz na Instagram sa mení na **jednom mieste**: na začiatku `docs/assets/js/photos.js`
+
+```js
+window.INSTAGRAM = "https://www.instagram.com/tvojnick/";
+```
+
+Kým je prázdny, odkazy na Instagram sa na webe nezobrazia. Po vyplnení sa ukážu
+v pätičke, na stránke Fotky aj v Kontakte (ako @tvojnick).
 
 ## Treba doplniť (žlté polia na webe)
 

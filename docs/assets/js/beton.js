@@ -127,5 +127,16 @@
     } finally { btn.disabled = false; }
   });
 
+  /* Instagram: odkaz sa nastavuje v photos.js (window.INSTAGRAM) */
+  const ig = (window.INSTAGRAM || "").trim();
+  document.querySelectorAll(".js-ig").forEach(a => {
+    if (!ig) { (a.closest(".js-ig-row") || a).hidden = true; return; }
+    a.href = ig;
+    if (a.classList.contains("js-ig-handle")) {
+      const m = ig.match(/instagram\.com\/([^/?#]+)/i);
+      if (m) a.textContent = "@" + m[1];
+    }
+  });
+
   const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
 })();

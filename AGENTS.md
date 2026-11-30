@@ -14,10 +14,10 @@
 - Live: `https://samustang1.github.io/cizmar-photography/`
 
 ## Štruktúra
-- `docs/*.html` — viacstránkový web „Betón“: index, praca, o-mne, sluzby, kontakt, ochrana-osobnych-udajov, podmienky-fotenia (hlavička/pätička sú v každom súbore)
+- `docs/*.html` — viacstránkový web „Betón“: index, fotky (galéria; praca.html je presmerovanie), o-mne, sluzby, kontakt, ochrana-osobnych-udajov, podmienky-fotenia (hlavička/pätička sú v každom súbore)
 - Fotenie trvá max 1 h, celkový čas a cena závisia od lokality (cesta)
 - `docs/assets/css/beton.css`, `docs/assets/js/beton.js` — assety
-- `docs/assets/js/photos.js` — zoznam fotiek v sekcii Práca
+- `docs/assets/js/photos.js` — zoznam fotiek a odkaz na Instagram (window.INSTAGRAM)
 - `archive/*` — staršie verzie (nepublikujú sa), posledná `archive/portfolio-v6-photofirst`
 - `TEXTY-NA-PREPIS.md` — šablóna textov na prepis
 

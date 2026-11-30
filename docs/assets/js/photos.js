@@ -1,4 +1,10 @@
 /*
+  INSTAGRAM: sem vlož odkaz na svoj Instagram, napríklad "https://www.instagram.com/tvojnick/".
+  Kým je prázdny, odkazy na Instagram sa na webe nezobrazia.
+*/
+window.INSTAGRAM = "";
+
+/*
   Zoznam fotiek v sekcii Práca.
   Vlastnú fotku nahraj do assets/img/ a do "src" napíš napríklad "assets/img/auto-01.jpg".
   type: exterier | motorsport | detail
