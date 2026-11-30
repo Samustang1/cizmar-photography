@@ -7,33 +7,28 @@ Jednostránkový statický web s rezervačným kalendárom Cal.com.
 - **Zdroj:** priečinok `docs/` (odsiaľto sa nasadzuje cez GitHub Actions)
 - **Fotky:** dočasne ukážkové (Unsplash), pripravené na výmenu za vlastné
 
-## Dizajn
+## Dizajn — „Betón“
 
-Fotografie sú hlavná vec. Zvyšok je čierny rám, ktorý im nekonkuruje:
+Svetlý betón, grafit a asfalt. Fotky sú hlavná vec, okolo nich je pokojný rám.
 
-- full-bleed hero s veľkým nápisom `CIZMAR` cez fotografiu
-- Helvetica Neue / Arial, biele písmo, jediný akcent `#ff3b30` v marku `//`
-- úvod „Kto je Cizmar?“ — krátky text vľavo, fotografia vpravo
-- portfólio: 6 širokých záberov v mriežke 3 × 2 + 3 detailové portréty
-- full-bleed pás s bielym Lamborghini a krátkym CTA
-- kompaktné služby, kontakt s kalendárom a pätička s priamymi odkazmi
-- bez externých fontov, bez marquee, bez zbytočných panelov
-- lightbox s klávesnicou, focusom a rešpektom k `prefers-reduced-motion`
+- písmo **Archivo** (variabilná šírka 62–125), jedna rodina na všetko
+- veľké meno `Cizmar` v hero sa pri scrollovaní zužuje (šírka 125 → 62), ako pri rýchlosti
+- farby: betón `#D9D9D4`, grafit `#1C1F22`, asfalt `#2E3236`, akcent žltá `#F2B705` len pre aktívny filter a fokus
+- práca: mriežka 9 fotiek s filtrom Exteriér / Motorsport / Detaily a lightbox (šípky, swipe, Esc)
+- O mne s výbavou (Sony A7R III, Sony 50 mm), Služby, Kontakt s Cal.com a formulárom (FormSubmit)
+- `prefers-reduced-motion` vypne animáciu mena aj zoom fotiek
 
 ## Štruktúra
 
 ```
 docs/
-├─ index.html               # celá stránka
+├─ index.html              # celá stránka
 └─ assets/
-   ├─ css/photofirst.css    # štýly (tokeny v :root)
-   ├─ img/
-   │  ├─ favicon.svg        # červený mark //
-   │  ├─ og.jpg             # Open Graph karta 1200×630
-   │  └─ placeholder.svg
-   └─ js/
-      ├─ photofirst.js      # menu, scrollspy, lightbox
-      └─ cal-embed.js       # lazy-load Cal.com inline kalendára
+   ├─ css/beton.css        # štýly (farby v :root)
+   ├─ js/photos.js         # ZOZNAM FOTIEK — tu meníš fotky
+   ├─ js/beton.js          # menu, filter, lightbox, formulár
+   ├─ config/booking.json
+   └─ img/                 # favicon, og.jpg, placeholder, sem daj svoje fotky
 ```
 
 ## Rezervácia
@@ -47,14 +42,15 @@ Kalendár je zámerne kompaktný — na desktope má vnútorný posuv.
 
 ## Výmena ukážkových fotiek
 
-V `docs/index.html` majú fotky `src` na `images.unsplash.com`. Vlastné
-fotky stačí nahrať do `docs/assets/img/` a zmeniť `src` na napríklad
-`assets/img/auto-01.jpg`. Odporúčaný pomer:
+Teraz sú na webe **ukážkové fotky z Unsplash, nie moje**. Treba ich vymeniť za vlastné:
 
-- hero: 16 : 9 alebo širší, min. 2200 px
-- mriežka: 3 : 2, cca 1400 px
-- detaily: 4 : 5, cca 1200 px
-- pás: 21 : 9, min. 2200 px
+1. Nahraj fotky do `docs/assets/img/` (napr. `auto-01.jpg`), ideálne JPG/WebP do 2200 px.
+2. V `docs/assets/js/photos.js` prepíš pri každej fotke `src`, `alt`, `title`, `place` a `type`
+   (`exterier`, `motorsport`, `detail`).
+3. `shape`: `wide` = široká (2 stĺpce), `tall` alebo `third` = 1 stĺpec.
+   Mriežka najlepšie sedí v poradí: wide, tall / third, third, third / tall, wide / wide, tall.
+4. Hero fotka a pás s Lamborghini sú priamo v `docs/index.html` (hľadaj `unsplash`).
+5. Po zmene zvýš `?v=1` pri CSS/JS v `index.html`.
 
 ## Archív
 
@@ -64,6 +60,7 @@ fotky stačí nahrať do `docs/assets/img/` a zmeniť `src` na napríklad
 - `archive/portfolio-v3/` — verzia pred v4 (editoriálny štýl)
 - `archive/portfolio-v4/` — off-white editorial pred Nocturne
 - `archive/portfolio-v5/` — Nocturne (zamietnutá ako „až príliš“)
+- `archive/portfolio-v6-photofirst/` — čierny photo-first rám pred Betónom
 
 Archív nie je súčasťou nasadenej stránky.
 

@@ -1,0 +1,125 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const photos = window.PHOTOS || [];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const labels = { exterier: "Exteriér", motorsport: "Motorsport", detail: "Detaily" };
+
+  /* mobilné menu */
+  const menuBtn = $("#menuBtn"), nav = $("#nav");
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  nav.addEventListener("click", e => {
+    if (e.target.tagName === "A") { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); }
+  });
+
+  /* meno v hero sa pri scrollovaní zúži z wdth 125 na 62 */
+  const name = $(".hero__name");
+  if (!reduce && name) {
+    let ticking = false;
+    const update = () => {
+      const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.9)));
+      name.style.setProperty("--wdth", (125 - p * 63).toFixed(1));
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  /* mriežka fotiek */
+  const grid = $("#grid"), count = $("#workCount");
+  photos.forEach((p, i) => {
+    const li = document.createElement("li");
+    li.className = p.shape || "wide";
+    li.dataset.type = p.type;
+    li.innerHTML = `<button type="button" class="shot" data-i="${i}" aria-label="Zväčšiť: ${p.alt}">
+        <img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async"
+             onerror="this.onerror=null;this.src='assets/img/placeholder.svg';">
+        <span class="shot__cap"><b>${p.title}</b><span>${labels[p.type] || ""}, ${p.place}</span></span>
+      </button>`;
+    grid.appendChild(li);
+  });
+
+  let visible = photos.map((_, i) => i);
+  const setCount = () => { count.textContent = `${visible.length} ${visible.length === 1 ? "fotka" : visible.length < 5 ? "fotky" : "fotiek"}`; };
+  setCount();
+
+  document.querySelectorAll(".filters button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".filters button").forEach(b => {
+        const on = b === btn; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on);
+      });
+      visible = [];
+      grid.querySelectorAll("li").forEach((li, i) => {
+        const show = f === "all" || li.dataset.type === f;
+        li.hidden = !show;
+        if (show) visible.push(i);
+      });
+      setCount();
+    });
+  });
+
+  /* lightbox */
+  const lb = $("#lb"), img = $("#lbImg"), cap = $("#lbCap");
+  let cur = 0, lastFocus = null;
+  const show = i => {
+    cur = (i + visible.length) % visible.length;
+    const p = photos[visible[cur]];
+    img.src = p.src.replace(/w=\d+/, "w=2200");
+    img.alt = p.alt;
+    cap.textContent = `${p.title}, ${p.place}   ${cur + 1} / ${visible.length}`;
+  };
+  grid.addEventListener("click", e => {
+    const b = e.target.closest(".shot"); if (!b) return;
+    lastFocus = b;
+    show(visible.indexOf(+b.dataset.i));
+    lb.showModal();
+  });
+  $("#lbPrev").addEventListener("click", () => show(cur - 1));
+  $("#lbNext").addEventListener("click", () => show(cur + 1));
+  $("#lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  lb.addEventListener("close", () => lastFocus && lastFocus.focus());
+  let sx = null;
+  lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+
+  /* formulár cez FormSubmit (AJAX) */
+  const form = $("#form"), status = $("#formStatus");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    status.classList.remove("is-err");
+    if (!form.checkValidity()) {
+      status.textContent = "Vyplň meno, e-mail, správu a potvrď súhlas.";
+      status.classList.add("is-err");
+      form.querySelector(":invalid").focus();
+      return;
+    }
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; status.textContent = "Odosielam…";
+    try {
+      const r = await fetch("https://formsubmit.co/ajax/cizsamko@gmail.com", {
+        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form)
+      });
+      if (!r.ok) throw new Error();
+      form.reset();
+      status.textContent = "Správa odoslaná. Ozvem sa do 24 hodín.";
+    } catch {
+      status.textContent = "Správu sa nepodarilo odoslať. Napíš mi priamo na cizsamko@gmail.com.";
+      status.classList.add("is-err");
+    } finally { btn.disabled = false; }
+  });
+
+  const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
+})();

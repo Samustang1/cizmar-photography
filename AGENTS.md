@@ -14,12 +14,10 @@
 - Live: `https://samustang1.github.io/cizmar-photography/`
 
 ## Štruktúra
-- `docs/index.html` — **hlavná stránka = v3** (futuristický tmavý dizajn, canvas/HUD)
-- `docs/v3/index.html` — presmerovanie na `/` (aby stará adresa `/v3/` fungovala)
-- `docs/assets/css/v3.css`, `docs/assets/js/v3.js` — assety v3
-- `docs/v2/*` — pôvodný modrý viacstránkový web (index, kontakt, portfolio, sluzby, o-mne, dakujeme), dostupný na `/v2/`
-- `docs/assets/css/style.css`, `docs/assets/js/main.js` — assety starého webu (v2)
-- `archive/portfolio-v1`, `archive/portfolio-v2` — záložné kópie (nepublikujú sa)
+- `docs/index.html` — hlavná stránka, dizajn „Betón“ (svetlý, Archivo)
+- `docs/assets/css/beton.css`, `docs/assets/js/beton.js` — assety
+- `docs/assets/js/photos.js` — zoznam fotiek v sekcii Práca
+- `archive/*` — staršie verzie (nepublikujú sa), posledná `archive/portfolio-v6-photofirst`
 - `TEXTY-NA-PREPIS.md` — šablóna textov na prepis
 
 ## Poznámky
