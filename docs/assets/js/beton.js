@@ -105,6 +105,16 @@
   /* formulár: vlastný server (FORM_API) s databázou, inak náhradne FormSubmit */
   const form = $("#form"), status = $("#formStatus");
   const termin = $("#termin");
+  /* miesto: vyberie klient, alebo navrhnem ja podľa jeho polohy */
+  const miesto = $("#miesto"), miestoLabel = $("#miestoLabel"), miestoHint = $("#miestoHint");
+  const updateMiesto = () => {
+    const navrh = form && form.querySelector("input[name=miesto_volba]:checked")?.value === "navrh";
+    if (!miesto) return;
+    miestoLabel.textContent = navrh ? "Kde približne si (mesto alebo obec)" : "Kde chceš fotiť";
+    miesto.placeholder = navrh ? "Napríklad Kežmarok" : "Napríklad Štrbské Pleso, parkovisko pri OC Max";
+    miestoHint.hidden = !navrh;
+  };
+  if (form) form.querySelectorAll("input[name=miesto_volba]").forEach(r => r.addEventListener("change", updateMiesto));
   if (termin) termin.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
   const send = async (url, body, asJson) => {
     const r = await fetch(url, asJson
@@ -124,6 +134,10 @@
       return;
     }
     const body = Object.fromEntries(new FormData(form));
+    body.miesto = body.miesto_volba === "navrh"
+      ? `Navrhni miesto, klient je v: ${body.miesto || "neuvedené"}`
+      : (body.miesto || "neuvedené");
+    delete body.miesto_volba;
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; status.textContent = "Odosielam…";
     try {
@@ -137,7 +151,7 @@
       } else {
         await send("https://formsubmit.co/ajax/cizsamko@gmail.com", body, false);
       }
-      form.reset();
+      form.reset(); updateMiesto();
       status.textContent = "Ďakujem, dopyt je odoslaný. Ozvem sa do 24 hodín.";
     } catch (err) {
       status.textContent = (err.status === 422 || err.status === 429) && err.message !== "Chyba"

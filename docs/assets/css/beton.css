@@ -344,3 +344,4 @@ mark.todo { background: var(--zlta); color: var(--grafit); padding: 0 4px; font-
 .chips label:has(input:checked) { background: var(--grafit); color: var(--krieda); border-color: var(--grafit); box-shadow: inset 0 -3px 0 var(--zlta); }
 .chips label:has(input:focus-visible) { outline: 3px solid var(--zlta); outline-offset: 2px; }
 @media (max-width: 640px) { .form__row { grid-template-columns: 1fr; } }
+.form__hint { font-size: var(--t-0); color: var(--siva); margin-top: -4px; }
