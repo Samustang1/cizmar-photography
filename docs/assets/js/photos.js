@@ -7,7 +7,7 @@ window.INSTAGRAM = "";
 /*
   Zoznam fotiek v sekcii Práca.
   Vlastnú fotku nahraj do assets/img/ a do "src" napíš napríklad "assets/img/auto-01.jpg".
-  type: exterier | motorsport | detail
+  type: exterier | interier | motorsport | detail
   featured: true = fotka sa ukáže aj na úvodnej stránke
   shape: wide (2 stĺpce) | tall alebo third (1 stĺpec)
   Dočasne sú tu ukážkové fotky z Unsplash, nie sú moje.

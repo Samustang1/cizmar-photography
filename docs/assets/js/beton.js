@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const photos = window.PHOTOS || [];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const labels = { exterier: "Exteriér", motorsport: "Motorsport", detail: "Detaily" };
+  const labels = { exterier: "Exteriér", interier: "Interiér", motorsport: "Motorsport", detail: "Detaily" };
 
   /* mobilné menu */
   const menuBtn = $("#menuBtn"), nav = $("#nav");
@@ -46,7 +46,8 @@
   });
 
   let visible = photos.map((_, i) => i).filter(i => !featuredOnly || photos[i].featured);
-  const setCount = () => { if (count) count.textContent = `${visible.length} ${visible.length === 1 ? "fotka" : visible.length < 5 ? "fotky" : "fotiek"}`; };
+  const empty = $("#workEmpty");
+  const setCount = () => { if (empty) empty.hidden = visible.length > 0; if (count) count.textContent = `${visible.length} ${visible.length === 1 ? "fotka" : visible.length > 1 && visible.length < 5 ? "fotky" : "fotiek"}`; };
   setCount();
 
   document.querySelectorAll(".filters button").forEach(btn => {

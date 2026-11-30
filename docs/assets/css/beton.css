@@ -325,3 +325,4 @@ mark.todo { background: var(--zlta); color: var(--grafit); padding: 0 4px; font-
 .ident div { display: grid; grid-template-columns: minmax(140px, 1fr) 2fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(28,31,34,.25); }
 .ident dt { color: var(--siva); font-size: var(--t-0); }
 @media (max-width: 640px) { .ident div { grid-template-columns: 1fr; gap: 2px; } .legal__body table, .legal__body tbody, .legal__body tr, .legal__body td { display: block; } .legal__body thead { display: none; } .legal__body tr { padding: 10px 0; border-bottom: 1px solid rgba(28,31,34,.2); } .legal__body td { border: 0; padding: 2px 0; } .legal__body td:first-child { font-weight: 700; } }
+.empty { padding: 32px 0; font-size: var(--t-2); max-width: 46ch; }

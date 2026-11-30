@@ -75,7 +75,7 @@ Teraz sú na webe **ukážkové fotky z Unsplash, nie moje**. Treba ich vymeniť
 
 1. Nahraj fotky do `docs/assets/img/` (napr. `auto-01.jpg`), ideálne JPG/WebP do 2200 px.
 2. V `docs/assets/js/photos.js` prepíš pri každej fotke `src`, `alt`, `title`, `place` a `type`
-   (`exterier`, `motorsport`, `detail`).
+   (`exterier`, `interier`, `motorsport`, `detail`).
 3. `shape`: `wide` = široká (2 stĺpce), `tall` alebo `third` = 1 stĺpec.
    Mriežka najlepšie sedí v poradí: wide, tall / third, third, third / tall, wide / wide, tall.
 4. Hero fotka a pás s Lamborghini sú priamo v `docs/index.html` (hľadaj `unsplash`).
