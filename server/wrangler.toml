@@ -1,0 +1,21 @@
+name = "cizmar-formular"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+NOTIFY_EMAIL = "cizsamko@gmail.com"
+# Kým nemáš vlastnú overenú doménu v Bird, posiela sa zo zdieľanej adresy
+# a e-maily chodia len tebe. S vlastnou doménou zmeň napr. na "foto@cizmarphoto.sk"
+# a klient dostane aj potvrdenie.
+FROM_EMAIL = "onboarding@messagebird.dev"
+FROM_NAME = "Cizmar Photography"
+ALLOWED_ORIGINS = "https://samustang1.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cizmar-rezervacie"
+database_id = "a74a7c2f-77dc-4355-97b5-9958870e0537"
+
+[triggers]
+crons = ["17 3 * * *"]

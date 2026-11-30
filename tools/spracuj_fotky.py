@@ -122,15 +122,11 @@ def main():
         print("V priečinku fotky/ nie sú žiadne fotky, photos.js nemením.")
         return
 
-    keep = OUT_JS.read_text(encoding="utf-8")
-    ig = re.search(r'window\.INSTAGRAM\s*=\s*"([^"]*)"', keep)
-    ig = ig.group(1) if ig else ""
     js = f'''/*
   TENTO SÚBOR SA VYTVÁRA AUTOMATICKY z priečinka fotky/ (tools/spracuj_fotky.py).
   Fotky nepridávaj sem, ale nahraj ich do fotky/exterier, fotky/interier,
-  fotky/motorsport alebo fotky/detaily. Instagram môžeš meniť tu, zachová sa.
+  fotky/motorsport alebo fotky/detaily. Instagram a formulár sú v nastavenia.js.
 */
-window.INSTAGRAM = "{ig}";
 window.HERO = {json.dumps(hero)};
 window.PHOTOS = {json.dumps(photos, ensure_ascii=False, indent=1)};
 '''

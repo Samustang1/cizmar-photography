@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://samustang1.github.io/cizmar-photography/assets/img/og.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/css/beton.css?v=6">
+  <link rel="stylesheet" href="assets/css/beton.css?v=7">
 </head>
 <body>
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -47,7 +47,7 @@
         <table>
           <thead><tr><th>Účel</th><th>Údaje</th><th>Právny základ</th><th>Ako dlho</th></tr></thead>
           <tbody>
-            <tr><td>Odpoveď na správu a dohodnutie fotenia</td><td>meno, e-mail, auto, miesto, text správy</td><td>kroky pred uzavretím zmluvy na tvoju žiadosť, čl. 6 ods. 1 písm. b) GDPR; pri všeobecných otázkach oprávnený záujem odpovedať, písm. f)</td><td>12 mesiacov od poslednej správy, ak z dopytu nebude fotenie</td></tr>
+            <tr><td>Odpoveď na správu a dohodnutie fotenia</td><td>meno, e-mail, telefón (ak ho uvedieš), auto, typ fotenia, miesto, termín, text správy; IP adresa len v nečitateľnej (hašovanej) podobe na ochranu pred spamom</td><td>kroky pred uzavretím zmluvy na tvoju žiadosť, čl. 6 ods. 1 písm. b) GDPR; pri všeobecných otázkach oprávnený záujem odpovedať, písm. f)</td><td>12 mesiacov, potom sa z databázy automaticky vymaže</td></tr>
             <tr><td>Rezervácia termínu a samotné fotenie</td><td>meno, e-mail, telefón, termín, miesto, auto</td><td>plnenie zmluvy, čl. 6 ods. 1 písm. b)</td><td>3 roky od fotenia (premlčanie nárokov)</td></tr>
             <tr><td>Účtovníctvo a dane</td><td>údaje na doklade</td><td>zákonná povinnosť, čl. 6 ods. 1 písm. c)</td><td>10 rokov podľa zákona o účtovníctve</td></tr>
             <tr><td>Zverejnenie fotky, na ktorej si ty alebo tvoja ŠPZ, v portfóliu</td><td>podobizeň, evidenčné číslo</td><td>tvoj súhlas, čl. 6 ods. 1 písm. a); ŠPZ inak rozmazávam</td><td>kým súhlas neodvoláš</td></tr>
@@ -57,7 +57,9 @@
 
         <h2>Kto údaje dostane</h2>
         <ul>
-          <li><b>FormSubmit</b> (formsubmit.co) prepošle správu z formulára na môj e-mail. Ak nechceš, aby správa šla cez túto službu, napíš mi priamo na e-mail.</li>
+          <li><b>Cloudflare, Inc.</b> prevádzkuje server formulára a databázu, v ktorej sú dopyty uložené (dátové centrum v západnej Európe).</li>
+          <li><b>Bird</b> (MessageBird B.V., Holandsko) mi doručí upozornenie na nový dopyt e-mailom.</li>
+          <li><b>FormSubmit</b> (formsubmit.co) sa použije len náhradne, keby môj server formulára nebol dostupný. Ak nechceš, aby správa šla cez tretie služby, napíš mi priamo na e-mail.</li>
           <li><b>Google</b> (Gmail), kde mám e-mailovú schránku.</li>
           <li><b>Cal.com, Inc.</b>, ak si termín vyberieš v kalendári. Kalendár sa otvorí na stránke cal.com a platia tam ich zásady.</li>
           <li><b>GitHub, Inc.</b> hosťuje tento web a pri návšteve spracúva technické údaje, napríklad IP adresu.</li>
@@ -90,7 +92,8 @@
     <p class="foot__copy">© <span id="yr">2026</span> Samuel Čižmár. Fotky na webe sú chránené autorským zákonom. &nbsp; <a href="#top">Späť nahor</a></p>
   </footer>
 
-  <script src="assets/js/photos.js?v=6"></script>
-  <script src="assets/js/beton.js?v=6"></script>
+  <script src="assets/js/nastavenia.js?v=7"></script>
+  <script src="assets/js/photos.js?v=7"></script>
+  <script src="assets/js/beton.js?v=7"></script>
 </body>
 </html>

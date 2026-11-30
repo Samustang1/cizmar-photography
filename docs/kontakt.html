@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://samustang1.github.io/cizmar-photography/assets/img/og.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/css/beton.css?v=6">
+  <link rel="stylesheet" href="assets/css/beton.css?v=7">
 </head>
 <body>
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -53,13 +53,29 @@
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Meno<input name="meno" required autocomplete="name"></label>
-        <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
-        <label>Auto<input name="auto" placeholder="Napríklad BMW M3 E46, 2004" autocomplete="off"></label>
-        <label>Miesto fotenia<input name="miesto" placeholder="Napríklad Poprad, Štrbské Pleso" autocomplete="off"></label>
-        <label>Čo by si chcel nafotiť<textarea name="sprava" rows="4" required placeholder="Termín, typ fotiek, na čo ich chceš použiť"></textarea></label>
-        <p class="form__info">Údaje použijem len na odpoveď a dohodnutie fotenia. Viac v časti <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
-        <button type="submit" class="btn">Odoslať správu</button>
+        <div class="form__row">
+          <label>Meno<input name="meno" required autocomplete="name" maxlength="80"></label>
+          <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+        </div>
+        <div class="form__row">
+          <label>Telefón (nepovinné)<input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label>
+          <label>Auto<input name="auto" placeholder="Napríklad BMW M3 E46, 2004" autocomplete="off" maxlength="120"></label>
+        </div>
+        <fieldset class="chips">
+          <legend>Čo chceš nafotiť</legend>
+          <label><input type="radio" name="typ" value="Exteriér" checked> Exteriér</label>
+          <label><input type="radio" name="typ" value="Interiér"> Interiér</label>
+          <label><input type="radio" name="typ" value="Detaily"> Detaily</label>
+          <label><input type="radio" name="typ" value="Motorsport"> Motorsport</label>
+          <label><input type="radio" name="typ" value="Iné"> Iné</label>
+        </fieldset>
+        <div class="form__row">
+          <label>Miesto fotenia<input name="miesto" placeholder="Napríklad Poprad, Štrbské Pleso" autocomplete="off" maxlength="120"></label>
+          <label>Približný termín (nepovinné)<input name="termin" type="date" id="termin"></label>
+        </div>
+        <label>Správa<textarea name="sprava" rows="4" required maxlength="3000" placeholder="Na čo chceš fotky použiť, aké svetlo sa ti páči, čokoľvek dôležité"></textarea></label>
+        <p class="form__info">Fotenie trvá najviac hodinu, cenu a celkový čas s cestou ti pošlem vopred. Údaje použijem len na odpoveď a dohodnutie fotenia. Viac v časti <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
+        <button type="submit" class="btn">Odoslať dopyt</button>
         <p class="form__status" id="formStatus" role="status"></p>
       </form>
     </section>
@@ -87,7 +103,8 @@
     <p class="foot__copy">© <span id="yr">2026</span> Samuel Čižmár. Fotky na webe sú chránené autorským zákonom. &nbsp; <a href="#top">Späť nahor</a></p>
   </footer>
 
-  <script src="assets/js/photos.js?v=6"></script>
-  <script src="assets/js/beton.js?v=6"></script>
+  <script src="assets/js/nastavenia.js?v=7"></script>
+  <script src="assets/js/photos.js?v=7"></script>
+  <script src="assets/js/beton.js?v=7"></script>
 </body>
 </html>

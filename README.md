@@ -42,10 +42,13 @@ docs/
 Hlavička a pätička sú na každej stránke rovnaké. Keď meníš menu alebo pätičku,
 zmeň ju vo všetkých `.html` súboroch.
 
+## Formulár
+
+Formulár ukladá dopyty do databázy a posiela ti e-mail cez Bird. Nastavenie je v [server/README.md](server/README.md).
+
 ## Instagram
 
-Odkaz na Instagram sa mení na **jednom mieste**: na začiatku `docs/assets/js/photos.js`
-(pri automatickom spracovaní fotiek sa zachová)
+Odkaz na Instagram sa mení na **jednom mieste**: `docs/assets/js/nastavenia.js`
 
 ```js
 window.INSTAGRAM = "https://www.instagram.com/tvojnick/";

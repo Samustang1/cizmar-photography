@@ -102,8 +102,18 @@
   });
   }
 
-  /* formulár cez FormSubmit (AJAX) */
+  /* formulár: vlastný server (FORM_API) s databázou, inak náhradne FormSubmit */
   const form = $("#form"), status = $("#formStatus");
+  const termin = $("#termin");
+  if (termin) termin.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const send = async (url, body, asJson) => {
+    const r = await fetch(url, asJson
+      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
+      : { method: "POST", headers: { Accept: "application/json" }, body: (() => { const f = new FormData(); Object.entries(body).forEach(([k, v]) => f.append(k, v)); return f; })() });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(data.error || "Chyba"); e.status = r.status; throw e; }
+    return data;
+  };
   if (form) form.addEventListener("submit", async e => {
     e.preventDefault();
     status.classList.remove("is-err");
@@ -113,17 +123,26 @@
       form.querySelector(":invalid").focus();
       return;
     }
+    const body = Object.fromEntries(new FormData(form));
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; status.textContent = "Odosielam…";
     try {
-      const r = await fetch("https://formsubmit.co/ajax/cizsamko@gmail.com", {
-        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form)
-      });
-      if (!r.ok) throw new Error();
+      const api = (window.FORM_API || "").trim();
+      if (api) {
+        try { await send(api, body, true); }
+        catch (err) {
+          if (err.status === 422 || err.status === 429) throw err;   // chyba v údajoch alebo spam, nie výpadok
+          await send("https://formsubmit.co/ajax/cizsamko@gmail.com", body, false);
+        }
+      } else {
+        await send("https://formsubmit.co/ajax/cizsamko@gmail.com", body, false);
+      }
       form.reset();
-      status.textContent = "Správa odoslaná. Ozvem sa do 24 hodín.";
-    } catch {
-      status.textContent = "Správu sa nepodarilo odoslať. Napíš mi priamo na cizsamko@gmail.com.";
+      status.textContent = "Ďakujem, dopyt je odoslaný. Ozvem sa do 24 hodín.";
+    } catch (err) {
+      status.textContent = (err.status === 422 || err.status === 429) && err.message !== "Chyba"
+        ? err.message
+        : "Správu sa nepodarilo odoslať. Napíš mi priamo na cizsamko@gmail.com.";
       status.classList.add("is-err");
     } finally { btn.disabled = false; }
   });
