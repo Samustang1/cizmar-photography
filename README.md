@@ -22,14 +22,31 @@ Svetlý betón, grafit a asfalt. Fotky sú hlavná vec, okolo nich je pokojný r
 
 ```
 docs/
-├─ index.html              # celá stránka
+├─ index.html                      # úvod: hero, vybraná práca, CTA
+├─ praca.html                      # celé portfólio s filtrom a lightboxom
+├─ o-mne.html
+├─ sluzby.html                     # služby, dĺžka fotenia (max 1 h + cesta), priebeh
+├─ kontakt.html                    # kalendár, formulár, identifikačné údaje
+├─ ochrana-osobnych-udajov.html    # GDPR
+├─ podmienky-fotenia.html          # cena, storno, odstúpenie, licencia, reklamácie
 └─ assets/
-   ├─ css/beton.css        # štýly (farby v :root)
-   ├─ js/photos.js         # ZOZNAM FOTIEK — tu meníš fotky
-   ├─ js/beton.js          # menu, filter, lightbox, formulár
+   ├─ css/beton.css
+   ├─ js/photos.js                 # ZOZNAM FOTIEK (featured: true = aj na úvode)
+   ├─ js/beton.js
+   ├─ fonts/archivo-var.woff       # písmo hostované lokálne (nie Google Fonts)
    ├─ config/booking.json
-   └─ img/                 # favicon, og.jpg, placeholder, sem daj svoje fotky
+   └─ img/
 ```
+
+Hlavička a pätička sú na každej stránke rovnaké. Keď meníš menu alebo pätičku,
+zmeň ju vo všetkých `.html` súboroch.
+
+## Treba doplniť (žlté polia na webe)
+
+Na stránkach Kontakt, Ochrana osobných údajov a Podmienky fotenia sú žlto
+zvýraznené polia „Doplniť: …“ (adresa, IČO, ceny, počet fotiek, storno lehota).
+Pred zverejnením ich treba vyplniť. Kým sú na webe ukážkové fotky, je v hlavičke
+`<meta name="robots" content="noindex">` — po výmene fotiek ho zmaž.
 
 ## Rezervácia
 

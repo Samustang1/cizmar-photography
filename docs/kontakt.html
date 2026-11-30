@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt — Cizmar Photography</title>
+  <meta name="description" content="Rezervuj fotenie auta alebo napíš Samuelovi Čižmárovi.">
+  <meta name="theme-color" content="#D9D9D4">
+  <!-- Kým sú na webe ukážkové fotky z Unsplash, stránka sa neindexuje. Po výmene za vlastné fotky tento riadok zmaž. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://samustang1.github.io/cizmar-photography/kontakt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kontakt — Cizmar Photography">
+  <meta property="og:description" content="Rezervuj fotenie auta alebo napíš Samuelovi Čižmárovi.">
+  <meta property="og:image" content="https://samustang1.github.io/cizmar-photography/assets/img/og.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/beton.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#obsah">Preskočiť na obsah</a>
+
+  <header class="top" id="top">
+    <a class="top__mark" href="index.html" aria-label="Cizmar Photography, úvodná stránka">Cizmar</a>
+    <button class="top__menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="top__nav" id="nav" aria-label="Hlavná navigácia">
+      <a href="praca.html">Práca</a>
+      <a href="o-mne.html">O mne</a>
+      <a href="sluzby.html">Služby</a>
+      <a href="kontakt.html" class="top__cta" aria-current="page">Rezervovať</a>
+    </nav>
+  </header>
+
+  <main id="obsah">
+
+    <header class="page-head">
+      <h1>Poďme nafotiť tvoje auto.</h1>
+      <p>Termín si vyber v kalendári alebo mi napíš, čo by si chcel. Ozvem sa do 24 hodín.</p>
+    </header>
+    <section class="contact" aria-label="Kontakt a formulár">
+      <div class="contact__intro">
+        <a class="btn" href="https://cal.com/cizmar.photo/automobilove-fotenie" target="_blank" rel="noopener">Vybrať termín v kalendári</a>
+        <p class="small">Samotné fotenie trvá najviac hodinu. Celkový čas závisí od toho, kde fotíme, lebo k nemu pripočítavam cestu na miesto a späť.</p>
+        <dl class="contact__direct">
+          <div><dt>E-mail</dt><dd><a href="mailto:cizsamko@gmail.com">cizsamko@gmail.com</a></dd></div>
+          <div><dt>Telefón</dt><dd><a href="tel:+421910186170">+421 910 186 170</a></dd></div>
+          <div><dt>Kde fotím</dt><dd>Poprad, Tatry a okolie</dd></div>
+        </dl>
+      </div>
+      <form class="form" id="form" action="https://formsubmit.co/cizsamko@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nová správa z portfólia">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Meno<input name="meno" required autocomplete="name"></label>
+        <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+        <label>Auto<input name="auto" placeholder="Napríklad BMW M3 E46, 2004" autocomplete="off"></label>
+        <label>Miesto fotenia<input name="miesto" placeholder="Napríklad Poprad, Štrbské Pleso" autocomplete="off"></label>
+        <label>Čo by si chcel nafotiť<textarea name="sprava" rows="4" required placeholder="Termín, typ fotiek, na čo ich chceš použiť"></textarea></label>
+        <p class="form__info">Údaje použijem len na odpoveď a dohodnutie fotenia. Viac v časti <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
+        <button type="submit" class="btn">Odoslať správu</button>
+        <p class="form__status" id="formStatus" role="status"></p>
+      </form>
+    </section>
+    <section class="legal" aria-labelledby="identTitle">
+      <div class="legal__body">
+        <h2 id="identTitle">Kto poskytuje služby</h2>
+        <dl class="ident">
+          <div><dt>Meno</dt><dd>Samuel Čižmár</dd></div>
+          <div><dt>Miesto podnikania a bydlisko</dt><dd><mark class="todo">Doplniť: ulica, číslo, PSČ, Poprad</mark></dd></div>
+          <div><dt>IČO</dt><dd><mark class="todo">Doplniť: IČO po ohlásení živnosti</mark></dd></div>
+          <div><dt>Zápis</dt><dd>Živnostenský register, Okresný úrad Poprad, č. <mark class="todo">Doplniť: číslo živnostenského registra</mark></dd></div>
+          <div><dt>E-mail a telefón</dt><dd>cizsamko@gmail.com, +421 910 186 170</dd></div>
+          <div><dt>DPH</dt><dd>Nie som platiteľ DPH.</dd></div>
+          <div><dt>Dozorný orgán</dt><dd>Slovenská obchodná inšpekcia, Bajkalská 21/A, 827 99 Bratislava, www.soi.sk</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__name">Cizmar Photography</p>
+    <p>Fotografia áut a motorsportu, Poprad a okolie</p>
+    <p><a href="mailto:cizsamko@gmail.com">cizsamko@gmail.com</a> &nbsp; <a href="tel:+421910186170">+421 910 186 170</a></p>
+    <p class="foot__legal"><a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a> &nbsp; <a href="podmienky-fotenia.html">Podmienky fotenia</a></p>
+    <p class="foot__copy">© <span id="yr">2026</span> Samuel Čižmár. Fotky na webe sú chránené autorským zákonom. &nbsp; <a href="#top">Späť nahor</a></p>
+  </footer>
+
+  <script src="assets/js/photos.js?v=2"></script>
+  <script src="assets/js/beton.js?v=2"></script>
+</body>
+</html>

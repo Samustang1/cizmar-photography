@@ -6,74 +6,54 @@
   <title>Cizmar Photography — fotografia áut a motorsportu | Poprad</title>
   <meta name="description" content="Samuel Čižmár fotí autá, detaily a motorsport v Poprade a okolí. Pozri si portfólio a rezervuj termín.">
   <meta name="theme-color" content="#D9D9D4">
+  <!-- Kým sú na webe ukážkové fotky z Unsplash, stránka sa neindexuje. Po výmene za vlastné fotky tento riadok zmaž. -->
+  <meta name="robots" content="noindex">
   <link rel="canonical" href="https://samustang1.github.io/cizmar-photography/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cizmar Photography — fotografia áut a motorsportu">
-  <meta property="og:description" content="Autá, detaily a trať. Poprad a okolie.">
-  <meta property="og:url" content="https://samustang1.github.io/cizmar-photography/">
+  <meta property="og:title" content="Cizmar Photography — fotografia áut a motorsportu | Poprad">
+  <meta property="og:description" content="Samuel Čižmár fotí autá, detaily a motorsport v Poprade a okolí. Pozri si portfólio a rezervuj termín.">
   <meta property="og:image" content="https://samustang1.github.io/cizmar-photography/assets/img/og.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/beton.css?v=1">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Cizmar Photography",
-    "founder": "Samuel Čižmár",
-    "description": "Fotografia áut a motorsportu z Popradu.",
-    "url": "https://samustang1.github.io/cizmar-photography/",
-    "image": "https://samustang1.github.io/cizmar-photography/assets/img/og.jpg",
-    "telephone": "+421910186170",
-    "email": "cizsamko@gmail.com",
-    "areaServed": { "@type": "City", "name": "Poprad" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Poprad", "addressCountry": "SK" }
-  }
-  </script>
+  <link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/beton.css?v=2">
 </head>
 <body>
-  <a class="skip" href="#praca">Preskočiť na fotky</a>
+  <a class="skip" href="#obsah">Preskočiť na obsah</a>
 
   <header class="top" id="top">
-    <a class="top__mark" href="#" aria-label="Cizmar Photography, na začiatok">Cizmar</a>
+    <a class="top__mark" href="index.html" aria-label="Cizmar Photography, úvodná stránka">Cizmar</a>
     <button class="top__menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="top__nav" id="nav" aria-label="Hlavná navigácia">
-      <a href="#praca">Práca</a>
-      <a href="#o-mne">O mne</a>
-      <a href="#sluzby">Služby</a>
-      <a href="#kontakt" class="top__cta">Rezervovať</a>
+      <a href="praca.html">Práca</a>
+      <a href="o-mne.html">O mne</a>
+      <a href="sluzby.html">Služby</a>
+      <a href="kontakt.html" class="top__cta">Rezervovať</a>
     </nav>
   </header>
 
-  <section class="hero" aria-labelledby="heroName">
-    <figure class="hero__img">
-      <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=2200&q=85"
-           alt="Nissan GT-R na ceste pri západe slnka" fetchpriority="high"
-           onerror="this.onerror=null;this.src='assets/img/placeholder.svg';">
-    </figure>
-    <h1 class="hero__name" id="heroName" aria-label="Cizmar Photography">Cizmar</h1>
-    <div class="hero__row">
-      <p class="hero__lead">Fotím autá, detaily a atmosféru trate. Prirodzené svetlo, žiadne prehnané filtre.</p>
-      <p class="hero__where">Poprad a okolie<br>Samuel Čižmár</p>
-      <a class="btn" href="#kontakt">Rezervovať termín</a>
-    </div>
-  </section>
+  <main id="obsah">
 
-  <main>
-    <section id="praca" class="work" aria-labelledby="workTitle">
-      <div class="work__head">
-        <h2 id="workTitle">Práca</h2>
-        <div class="filters" role="group" aria-label="Zobraziť fotky podľa typu">
-          <button type="button" class="is-on" data-filter="all" aria-pressed="true">Všetko</button>
-          <button type="button" data-filter="exterier" aria-pressed="false">Exteriér</button>
-          <button type="button" data-filter="motorsport" aria-pressed="false">Motorsport</button>
-          <button type="button" data-filter="detail" aria-pressed="false">Detaily</button>
-        </div>
+    <section class="hero" aria-labelledby="heroName">
+      <figure class="hero__img">
+        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=2200&q=85"
+             alt="Nissan GT-R na ceste pri západe slnka" fetchpriority="high"
+             onerror="this.onerror=null;this.src='assets/img/placeholder.svg';">
+      </figure>
+      <h1 class="hero__name" id="heroName" aria-label="Cizmar Photography">Cizmar</h1>
+      <div class="hero__row">
+        <p class="hero__lead">Fotím autá, detaily a atmosféru trate. Prirodzené svetlo, žiadne prehnané filtre.</p>
+        <p class="hero__where">Poprad a okolie<br>Samuel Čižmár</p>
+        <a class="btn" href="kontakt.html">Rezervovať termín</a>
       </div>
-      <ul class="grid" id="grid"></ul>
-      <p class="work__count" id="workCount" aria-live="polite"></p>
+    </section>
+
+    <section class="work" aria-labelledby="workTitle">
+      <div class="work__head">
+        <h2 id="workTitle">Vybraná práca</h2>
+        <a class="link" href="praca.html">Celé portfólio</a>
+      </div>
+      <ul class="grid" id="grid" data-featured="1"></ul>
+      <p class="note">Ukážkové fotky z Unsplash, nie sú moje. Čoskoro ich nahradím vlastnými.</p>
     </section>
 
     <figure class="band">
@@ -83,81 +63,37 @@
       <figcaption>Každé auto má svoj charakter. Hľadám svetlo, uhol a moment, v ktorom vynikne.</figcaption>
     </figure>
 
-    <section id="o-mne" class="about" aria-labelledby="aboutTitle">
-      <h2 id="aboutTitle">O mne</h2>
-      <div class="about__body">
-        <p class="about__big">Som Samuel z Popradu. Autá ma bavia odmalička a fotoaparát je spôsob, ako ich ukázať tak, ako ich vidím ja.</p>
-        <p>Fotím v prirodzenom svetle, bez pózovania a bez umelých efektov. Zaujímajú ma línie, detaily, ktoré pri bežnom pohľade prehliadneš, a atmosféra na trati, keď sa ide naostro.</p>
-        <p>Nehrám sa na veľké štúdio. Ak chceš poctivé zábery svojho auta, ozvi sa a dohodneme sa.</p>
-        <dl class="facts">
-          <div><dt>Fotoaparát</dt><dd>Sony A7R III</dd></div>
-          <div><dt>Objektív</dt><dd>Sony 50 mm</dd></div>
-          <div><dt>Kde fotím</dt><dd>Poprad, Tatry a okolie</dd></div>
-          <div><dt>Fotenie trvá</dt><dd>približne 3 hodiny</dd></div>
-        </dl>
+    <section class="split" aria-labelledby="introTitle">
+      <h2 id="introTitle">Kto fotí</h2>
+      <div class="split__body">
+        <p class="big">Som Samuel z Popradu. Autá ma bavia odmalička a fotoaparát je spôsob, ako ich ukázať tak, ako ich vidím ja.</p>
+        <p>Samotné fotenie trvá najviac hodinu. Celkový čas závisí od toho, kde fotíme, lebo k nemu pripočítavam cestu na miesto a späť.</p>
+        <p class="row-links"><a class="link" href="o-mne.html">Viac o mne</a> <a class="link" href="sluzby.html">Čo fotím a ako</a></p>
       </div>
     </section>
 
-    <section id="sluzby" class="services" aria-labelledby="svcTitle">
-      <h2 id="svcTitle">Služby</h2>
-      <div class="svc">
-        <article class="svc__item">
-          <h3>Fotenie auta</h3>
-          <p>Statické zábery na dohodnutom mieste: celok, línie, interiér aj detaily. Dostaneš upravené fotky pripravené na Instagram aj do inzerátu.</p>
-          <p class="svc__price">Cena na dohodu</p>
-        </article>
-        <article class="svc__item">
-          <h3>Motorsport</h3>
-          <p>Fotenie na trati a pri podujatiach. Rýchlosť, dianie v depe a ľudia okolo pretekov.</p>
-          <p class="svc__price">Cena na dohodu</p>
-        </article>
-      </div>
+    <section class="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">Poďme nafotiť tvoje auto.</h2>
+      <a class="btn btn--light" href="kontakt.html">Napísať alebo rezervovať</a>
     </section>
-
-    <section id="kontakt" class="contact" aria-labelledby="contactTitle">
-      <div class="contact__intro">
-        <h2 id="contactTitle">Poďme nafotiť tvoje auto.</h2>
-        <p>Termín si vyber v kalendári alebo mi napíš, čo by si chcel. Ozvem sa do 24 hodín.</p>
-        <a class="btn btn--dark" href="https://cal.com/cizmar.photo/automobilove-fotenie" target="_blank" rel="noopener">Vybrať termín v kalendári</a>
-        <dl class="contact__direct">
-          <div><dt>E-mail</dt><dd><a href="mailto:cizsamko@gmail.com">cizsamko@gmail.com</a></dd></div>
-          <div><dt>Telefón</dt><dd><a href="tel:+421910186170">+421 910 186 170</a></dd></div>
-        </dl>
-      </div>
-
-      <form class="form" id="form" action="https://formsubmit.co/cizsamko@gmail.com" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="Nová správa z portfólia">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Meno<input name="meno" required autocomplete="name"></label>
-        <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
-        <label>Auto<input name="auto" placeholder="Napríklad BMW M3 E46, 2004" autocomplete="off"></label>
-        <label>Čo by si chcel nafotiť<textarea name="sprava" rows="4" required placeholder="Miesto, termín, typ fotiek"></textarea></label>
-        <label class="form__check"><input type="checkbox" name="suhlas" required> Súhlasím so spracovaním údajov na účel odpovede.</label>
-        <button type="submit" class="btn btn--dark">Odoslať správu</button>
-        <p class="form__status" id="formStatus" role="status"></p>
-      </form>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p class="foot__name">Cizmar Photography</p>
-    <p>Fotografia áut a motorsportu, Poprad</p>
-    <p><a href="mailto:cizsamko@gmail.com">cizsamko@gmail.com</a> &nbsp; <a href="tel:+421910186170">+421 910 186 170</a></p>
-    <p class="foot__copy">© <span id="yr">2026</span> Samuel Čižmár &nbsp; <a href="#top">Späť nahor</a></p>
-  </footer>
 
   <dialog class="lb" id="lb" aria-labelledby="lbCap">
-    <figure class="lb__fig">
-      <img id="lbImg" alt="">
-      <figcaption id="lbCap"></figcaption>
-    </figure>
+    <figure class="lb__fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
     <button type="button" class="lb__btn lb__prev" id="lbPrev" aria-label="Predchádzajúca fotka">‹</button>
     <button type="button" class="lb__btn lb__next" id="lbNext" aria-label="Ďalšia fotka">›</button>
     <button type="button" class="lb__close" id="lbClose">Zavrieť</button>
   </dialog>
+  </main>
 
-  <script src="assets/js/photos.js?v=1"></script>
-  <script src="assets/js/beton.js?v=1"></script>
+  <footer class="foot">
+    <p class="foot__name">Cizmar Photography</p>
+    <p>Fotografia áut a motorsportu, Poprad a okolie</p>
+    <p><a href="mailto:cizsamko@gmail.com">cizsamko@gmail.com</a> &nbsp; <a href="tel:+421910186170">+421 910 186 170</a></p>
+    <p class="foot__legal"><a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a> &nbsp; <a href="podmienky-fotenia.html">Podmienky fotenia</a></p>
+    <p class="foot__copy">© <span id="yr">2026</span> Samuel Čižmár. Fotky na webe sú chránené autorským zákonom. &nbsp; <a href="#top">Späť nahor</a></p>
+  </footer>
+
+  <script src="assets/js/photos.js?v=2"></script>
+  <script src="assets/js/beton.js?v=2"></script>
 </body>
 </html>

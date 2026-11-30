@@ -6,6 +6,7 @@
 
   /* mobilné menu */
   const menuBtn = $("#menuBtn"), nav = $("#nav");
+  if (menuBtn && nav) {
   menuBtn.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     menuBtn.setAttribute("aria-expanded", open);
@@ -13,6 +14,7 @@
   nav.addEventListener("click", e => {
     if (e.target.tagName === "A") { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); }
   });
+  }
 
   /* meno v hero sa pri scrollovaní zúži z wdth 125 na 62 */
   const name = $(".hero__name");
@@ -29,7 +31,9 @@
 
   /* mriežka fotiek */
   const grid = $("#grid"), count = $("#workCount");
-  photos.forEach((p, i) => {
+  const featuredOnly = grid && grid.dataset.featured === "1";
+  if (grid) photos.forEach((p, i) => {
+    if (featuredOnly && !p.featured) return;
     const li = document.createElement("li");
     li.className = p.shape || "wide";
     li.dataset.type = p.type;
@@ -41,8 +45,8 @@
     grid.appendChild(li);
   });
 
-  let visible = photos.map((_, i) => i);
-  const setCount = () => { count.textContent = `${visible.length} ${visible.length === 1 ? "fotka" : visible.length < 5 ? "fotky" : "fotiek"}`; };
+  let visible = photos.map((_, i) => i).filter(i => !featuredOnly || photos[i].featured);
+  const setCount = () => { if (count) count.textContent = `${visible.length} ${visible.length === 1 ? "fotka" : visible.length < 5 ? "fotky" : "fotiek"}`; };
   setCount();
 
   document.querySelectorAll(".filters button").forEach(btn => {
@@ -52,10 +56,10 @@
         const on = b === btn; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on);
       });
       visible = [];
-      grid.querySelectorAll("li").forEach((li, i) => {
+      grid.querySelectorAll("li").forEach(li => {
         const show = f === "all" || li.dataset.type === f;
         li.hidden = !show;
-        if (show) visible.push(i);
+        if (show) visible.push(+li.querySelector(".shot").dataset.i);
       });
       setCount();
     });
@@ -63,6 +67,7 @@
 
   /* lightbox */
   const lb = $("#lb"), img = $("#lbImg"), cap = $("#lbCap");
+  if (lb && grid) {
   let cur = 0, lastFocus = null;
   const show = i => {
     cur = (i + visible.length) % visible.length;
@@ -94,14 +99,15 @@
     if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
     sx = null;
   });
+  }
 
   /* formulár cez FormSubmit (AJAX) */
   const form = $("#form"), status = $("#formStatus");
-  form.addEventListener("submit", async e => {
+  if (form) form.addEventListener("submit", async e => {
     e.preventDefault();
     status.classList.remove("is-err");
     if (!form.checkValidity()) {
-      status.textContent = "Vyplň meno, e-mail, správu a potvrď súhlas.";
+      status.textContent = "Vyplň meno, e-mail a správu.";
       status.classList.add("is-err");
       form.querySelector(":invalid").focus();
       return;
