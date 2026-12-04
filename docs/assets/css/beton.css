@@ -428,3 +428,7 @@ input, textarea, select, button { font-size: max(16px, 1em); }   /* iPhone nezoo
   .top__nav .top__cta { display: none; }
   section h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
 }
+/* prehliadač nemá sám nič farbiť na červeno, iba náš skript po kliknutí na Odoslať */
+.form input:invalid, .form textarea:invalid, .form input:user-invalid, .form textarea:user-invalid { box-shadow: none; outline: none; }
+.form input:-moz-ui-invalid, .form textarea:-moz-ui-invalid { box-shadow: none; }
+.field:not(.is-invalid) input:focus-visible, .field:not(.is-invalid) textarea:focus-visible { outline: 3px solid var(--zlta); outline-offset: 0; }

@@ -137,9 +137,10 @@
     });
     return first;
   };
+  let triedSubmit = false;
   if (form) form.querySelectorAll("input, textarea").forEach(el => {
     el.addEventListener("input", () => { if (fieldOf(el)?.classList.contains("is-invalid") && el.checkValidity() && el.value.trim()) clearError(el); });
-    el.addEventListener("blur", () => { if (fieldOf(el)?.classList.contains("is-invalid")) { if (el.checkValidity() && el.value.trim()) clearError(el); else setError(el, msgFor(el)); } });
+    el.addEventListener("blur", () => { if (triedSubmit && fieldOf(el)?.classList.contains("is-invalid")) { if (el.checkValidity() && el.value.trim()) clearError(el); else setError(el, msgFor(el)); } });
   });
 
   /* miesto: vyberie klient, alebo navrhnem ja podľa toho, odkiaľ bude */
@@ -223,6 +224,7 @@
   if (form) form.addEventListener("submit", async e => {
     e.preventDefault();
     status.classList.remove("is-err");
+    triedSubmit = true;
     const first = validate();
     if (first) {
       status.textContent = "";
@@ -247,7 +249,7 @@
       } else {
         await send("https://formsubmit.co/ajax/cizsamko@gmail.com", body, false);
       }
-      form.reset(); updateMiesto();
+      form.reset(); triedSubmit = false; updateMiesto();
       termin.value = ""; picked.hidden = true; terminBtn.textContent = "Vybrať termín v kalendári";
       status.textContent = "Ďakujem, dopyt je odoslaný. Ozvem sa do 24 hodín.";
     } catch (err) {
