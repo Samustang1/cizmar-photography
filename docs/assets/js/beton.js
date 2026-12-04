@@ -166,6 +166,11 @@
     if (calStarted) { calBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); return; }
     calStarted = true;
     calBox.innerHTML = '<p class="cal__loading">Načítavam kalendár…</p>';
+    const calObs = new MutationObserver(() => {
+      const fr = calBox.querySelector("iframe");
+      if (fr) { fr.addEventListener("load", () => calBox.querySelector(".cal__loading")?.remove(), { once: true }); setTimeout(() => calBox.querySelector(".cal__loading")?.remove(), 4000); calObs.disconnect(); }
+    });
+    calObs.observe(calBox, { childList: true, subtree: true });
     (function (C, A, L) {
       const p = (a, ar) => a.q.push(ar), d = C.document;
       C.Cal = C.Cal || function () {
