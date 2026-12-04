@@ -15,14 +15,17 @@
   <meta property="og:image" content="https://samustang1.github.io/cizmar-photography/assets/img/og.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/css/beton.css?v=10">
+  <link rel="stylesheet" href="assets/css/beton.css?v=12">
 </head>
 <body>
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
 
   <header class="top" id="top">
     <a class="top__mark" href="index.html" aria-label="Cizmar Photography, úvodná stránka">Cizmar</a>
-    <button class="top__menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <div class="top__mobile">
+      <a class="top__book" href="kontakt.html">Rezervovať</a>
+      <button class="top__menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
     <nav class="top__nav" id="nav" aria-label="Hlavná navigácia">
       <a href="fotky.html">Fotky</a>
       <a href="o-mne.html">O mne</a>
@@ -35,11 +38,10 @@
 
     <header class="page-head">
       <h1>Poďme nafotiť tvoje auto.</h1>
-      <p>Termín si vyber v kalendári alebo mi napíš, čo by si chcel. Ozvem sa do 24 hodín.</p>
+      <p>Vyplň pár údajov, vyber si termín v kalendári a ozvem sa do 24 hodín.</p>
     </header>
     <section class="contact" aria-label="Kontakt a formulár">
       <div class="contact__intro">
-        <a class="btn" href="https://cal.com/cizmar.photo/automobilove-fotenie" target="_blank" rel="noopener">Vybrať termín v kalendári</a>
         <p class="small">Samotné fotenie trvá najviac hodinu. Celkový čas závisí od toho, kde fotíme, lebo k nemu pripočítavam cestu na miesto a späť.</p>
         <dl class="contact__direct">
           <div><dt>E-mail</dt><dd><a href="mailto:cizsamko@gmail.com">cizsamko@gmail.com</a></dd></div>
@@ -54,12 +56,12 @@
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form__row">
-          <label>Meno<input name="meno" required autocomplete="name" maxlength="80"></label>
-          <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+          <div class="field"><label for="f-meno">Meno</label><input id="f-meno" name="meno" required autocomplete="name" maxlength="80"></div>
+          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>
         </div>
         <div class="form__row">
-          <label>Telefón (nepovinné)<input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label>
-          <label>Auto<input name="auto" placeholder="Napríklad BMW M3 E46, 2004" autocomplete="off" maxlength="120"></label>
+          <div class="field"><label for="f-tel">Telefón (nepovinné)</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="30"></div>
+          <div class="field"><label for="f-auto">Auto</label><input id="f-auto" name="auto" required placeholder="Napríklad BMW M3 E46, 2004" autocomplete="off" maxlength="120"></div>
         </div>
         <fieldset class="chips">
           <legend>Čo chceš nafotiť</legend>
@@ -68,16 +70,28 @@
         </fieldset>
         <fieldset class="chips">
           <legend>Miesto fotenia</legend>
-          <label><input type="radio" name="miesto_volba" value="vlastne" checked> Vyberiem ho ja</label>
-          <label><input type="radio" name="miesto_volba" value="navrh"> Navrhni mi ho ty</label>
+          <label><input type="radio" name="miesto_volba" value="vlastne" checked> Vyberieš ty</label>
+          <label><input type="radio" name="miesto_volba" value="navrh"> Navrhnem ja</label>
         </fieldset>
-        <div class="form__row">
-          <label><span id="miestoLabel">Kde chceš fotiť</span><input name="miesto" id="miesto" placeholder="Napríklad Štrbské Pleso, parkovisko pri OC Max" autocomplete="off" maxlength="120"></label>
-          <label>Približný termín (nepovinné)<input name="termin" type="date" id="termin"></label>
+        <div class="field">
+          <label for="miesto" id="miestoLabel">Kde chceš fotiť</label>
+          <input name="miesto" id="miesto" required placeholder="Napríklad Štrbské Pleso, parkovisko pri OC Max" autocomplete="off" maxlength="120">
+          <p class="form__hint" id="miestoHint" hidden>Podľa toho, odkiaľ budeš, nájdem pekné miesto neďaleko, aby si nemusel ďaleko cestovať.</p>
         </div>
-        <p class="form__hint" id="miestoHint" hidden>Napíš, odkiaľ budeš, a nájdem pekné miesto neďaleko, aby si nemusel ďaleko cestovať.</p>
-        <label>Správa<textarea name="sprava" rows="4" required maxlength="3000" placeholder="Na čo chceš fotky použiť, aké svetlo sa ti páči, čokoľvek dôležité"></textarea></label>
-        <p class="form__info">Fotenie trvá najviac hodinu, cenu a celkový čas s cestou ti pošlem vopred. Údaje použijem len na odpoveď a dohodnutie fotenia. Viac v časti <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
+        <div class="field"><label for="f-sprava">Správa</label><textarea id="f-sprava" name="sprava" rows="4" required maxlength="3000" placeholder="Na čo chceš fotky použiť, aké svetlo sa ti páči, čokoľvek dôležité"></textarea></div>
+
+        <div class="field field--cal" id="terminField">
+          <span class="field__label" id="terminLabel">Termín</span>
+          <input type="hidden" name="termin" id="termin" required>
+          <div class="termin" id="terminBox">
+            <p class="termin__picked" id="terminPicked" hidden></p>
+            <button type="button" class="btn btn--line" id="terminBtn" aria-controls="calInline" aria-describedby="terminLabel">Vybrať termín v kalendári</button>
+            <p class="form__hint">Kalendár Cal.com sa načíta až po kliknutí. Fotenie trvá najviac hodinu, k času sa pripočíta cesta.</p>
+          </div>
+          <div class="cal" id="calInline" hidden></div>
+        </div>
+
+        <p class="form__info">Cenu a celkový čas s cestou ti pošlem vopred. Údaje použijem len na odpoveď a dohodnutie fotenia. Viac v časti <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
         <button type="submit" class="btn">Odoslať dopyt</button>
         <p class="form__status" id="formStatus" role="status"></p>
       </form>
@@ -106,8 +120,8 @@
     <p class="foot__copy">© <span id="yr">2026</span> Samuel Čižmár. Fotky na webe sú chránené autorským zákonom. &nbsp; <a href="#top">Späť nahor</a></p>
   </footer>
 
-  <script src="assets/js/nastavenia.js?v=10"></script>
-  <script src="assets/js/photos.js?v=10"></script>
-  <script src="assets/js/beton.js?v=10"></script>
+  <script src="assets/js/nastavenia.js?v=12"></script>
+  <script src="assets/js/photos.js?v=12"></script>
+  <script src="assets/js/beton.js?v=12"></script>
 </body>
 </html>

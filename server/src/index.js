@@ -6,7 +6,7 @@
 // Databáza: binding DB (D1 "cizmar-rezervacie")
 
 const TYPY = ["Fotenie auta", "Motorsport"];
-const LIMITY = { meno: 80, email: 120, telefon: 30, auto: 120, typ: 20, miesto: 180, termin: 10, sprava: 3000 };
+const LIMITY = { meno: 80, email: 120, telefon: 30, auto: 120, typ: 20, miesto: 180, termin: 40, sprava: 3000 };
 const MAX_ZA_HODINU = 5;          // ochrana proti spamu z jednej IP
 const DNI_UCHOVAVANIA = 365;      // dopyty staršie ako rok sa mažú (Ochrana osobných údajov)
 
@@ -28,11 +28,11 @@ export default {
 
     const d = {};
     for (const [k, max] of Object.entries(LIMITY)) d[k] = String(data[k] ?? "").trim().slice(0, max);
-    if (!d.meno || !d.sprava || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
-      return json({ error: "Vyplň meno, platný e-mail a správu." }, 422, cors);
+    if (!d.meno || !d.sprava || !d.miesto || !d.termin || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
+      return json({ error: "Vyplň meno, e-mail, miesto, termín a správu." }, 422, cors);
     }
     if (!TYPY.includes(d.typ)) d.typ = "Fotenie auta";
-    if (d.termin && !/^\d{4}-\d{2}-\d{2}$/.test(d.termin)) d.termin = "";
+
 
     const ip = request.headers.get("CF-Connecting-IP") || "";
     const ipHash = await sha256(ip + (env.BIRD_API_KEY || "").slice(-8)); // IP neukladáme v čitateľnej podobe
@@ -68,7 +68,7 @@ async function sendEmails(env, d, id) {
   if (!env.BIRD_API_KEY) { console.warn("Chýba BIRD_API_KEY"); return false; }
   const rows = [
     ["Meno", d.meno], ["E-mail", d.email], ["Telefón", d.telefon], ["Auto", d.auto],
-    ["Typ fotenia", d.typ], ["Miesto", d.miesto], ["Termín", d.termin ? formatDate(d.termin) : ""],
+    ["Typ fotenia", d.typ], ["Miesto", d.miesto], ["Termín", formatDate(d.termin)],
   ].filter(([, v]) => v);
   const table = rows.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#5E6266">${esc(k)}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   const from = { email: env.FROM_EMAIL || "onboarding@messagebird.dev", name: env.FROM_NAME || "Cizmar Photography" };
@@ -138,7 +138,10 @@ const json = (obj, status, headers) =>
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const formatDate = iso => { const [y, m, d] = iso.split("-"); return `${+d}. ${+m}. ${y}`; };
+const formatDate = iso => {
+  const t = new Date(iso);
+  return isNaN(t) ? iso : t.toLocaleString("sk-SK", { weekday: "long", day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bratislava" });
+};
 
 async function sha256(s) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));

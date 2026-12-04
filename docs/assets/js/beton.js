@@ -102,20 +102,111 @@
   });
   }
 
-  /* formulár: vlastný server (FORM_API) s databázou, inak náhradne FormSubmit */
+  /* ---------- formulár ---------- */
   const form = $("#form"), status = $("#formStatus");
-  const termin = $("#termin");
-  /* miesto: vyberie klient, alebo navrhnem ja podľa jeho polohy */
+  const CAL_LINK = "cizmar.photo/automobilove-fotenie";
+
+  /* chybové hlásenie priamo pri poli + zvýraznený rámik */
+  const fieldOf = el => el.closest(".field") || el.closest("fieldset") || el.parentElement;
+  const msgFor = el => {
+    if (el.id === "termin") return "Vyber si termín v kalendári.";
+    if (el.validity.typeMismatch) return "Zadaj platný e-mail, napríklad meno@gmail.com.";
+    if (el.id === "miesto") return (form.querySelector("input[name=miesto_volba]:checked")?.value === "navrh")
+      ? "Napíš, odkiaľ budeš." : "Napíš, kde chceš fotiť.";
+    return "Toto treba vyplniť.";
+  };
+  const setError = (el, text) => {
+    const f = fieldOf(el); if (!f) return;
+    let m = f.querySelector(".field__error");
+    if (!m) { m = document.createElement("p"); m.className = "field__error"; m.id = (el.id || el.name) + "-err"; f.appendChild(m); }
+    m.textContent = text;
+    f.classList.add("is-invalid");
+    if (el.type !== "hidden") { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", m.id); }
+  };
+  const clearError = el => {
+    const f = fieldOf(el); if (!f) return;
+    f.classList.remove("is-invalid");
+    f.querySelector(".field__error")?.remove();
+    el.removeAttribute("aria-invalid");
+  };
+  const validate = () => {
+    let first = null;
+    form.querySelectorAll("[required]").forEach(el => {
+      const bad = el.id === "termin" ? !el.value : !el.checkValidity() || !el.value.trim();
+      if (bad) { setError(el, msgFor(el)); first = first || el; } else clearError(el);
+    });
+    return first;
+  };
+  if (form) form.querySelectorAll("input, textarea").forEach(el => {
+    el.addEventListener("input", () => { if (fieldOf(el)?.classList.contains("is-invalid") && el.checkValidity() && el.value.trim()) clearError(el); });
+    el.addEventListener("blur", () => { if (fieldOf(el)?.classList.contains("is-invalid")) { if (el.checkValidity() && el.value.trim()) clearError(el); else setError(el, msgFor(el)); } });
+  });
+
+  /* miesto: vyberie klient, alebo navrhnem ja podľa toho, odkiaľ bude */
   const miesto = $("#miesto"), miestoLabel = $("#miestoLabel"), miestoHint = $("#miestoHint");
   const updateMiesto = () => {
-    const navrh = form && form.querySelector("input[name=miesto_volba]:checked")?.value === "navrh";
     if (!miesto) return;
-    miestoLabel.textContent = navrh ? "Kde približne si (mesto alebo obec)" : "Kde chceš fotiť";
+    const navrh = form.querySelector("input[name=miesto_volba]:checked")?.value === "navrh";
+    miestoLabel.textContent = navrh ? "Odkiaľ budeš (mesto alebo obec)" : "Kde chceš fotiť";
     miesto.placeholder = navrh ? "Napríklad Kežmarok" : "Napríklad Štrbské Pleso, parkovisko pri OC Max";
     miestoHint.hidden = !navrh;
+    if (fieldOf(miesto).classList.contains("is-invalid")) setError(miesto, msgFor(miesto));
   };
   if (form) form.querySelectorAll("input[name=miesto_volba]").forEach(r => r.addEventListener("change", updateMiesto));
-  if (termin) termin.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+
+  /* termín cez Cal.com: kalendár sa načíta až po kliknutí */
+  const termin = $("#termin"), terminBtn = $("#terminBtn"), calBox = $("#calInline"), picked = $("#terminPicked");
+  let calStarted = false;
+  const fmt = iso => {
+    const d = new Date(iso);
+    return isNaN(d) ? iso : d.toLocaleString("sk-SK", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bratislava" });
+  };
+  const startCal = () => {
+    calBox.hidden = false;
+    if (calStarted) { calBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); return; }
+    calStarted = true;
+    calBox.innerHTML = '<p class="cal__loading">Načítavam kalendár…</p>';
+    (function (C, A, L) {
+      const p = (a, ar) => a.q.push(ar), d = C.document;
+      C.Cal = C.Cal || function () {
+        const cal = C.Cal, ar = arguments;
+        if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }
+        if (ar[0] === L) { const api = function () { p(api, arguments); }; api.q = api.q || []; p(cal, ar); return; }
+        p(cal, ar);
+      };
+    })(window, "https://app.cal.com/embed/embed.js", "init");
+    const v = n => (form.querySelector(`[name=${n}]`)?.value || "").trim();
+    Cal("init", { origin: "https://cal.com" });
+    Cal("inline", {
+      elementOrSelector: "#calInline",
+      calLink: CAL_LINK,
+      config: {
+        layout: "month_view", theme: "light",
+        name: v("meno"), email: v("email"),
+        notes: [v("auto"), v("miesto")].filter(Boolean).join(", ")
+      }
+    });
+    Cal("ui", { hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#1C1F22" } } });
+    const done = e => {
+      const data = (e && e.detail && e.detail.data) || {};
+      const start = data.startTime || data.booking?.startTime || (data.date ? data.date : "");
+      termin.value = start || "rezervované cez Cal.com";
+      picked.textContent = start ? `Vybraný termín: ${fmt(start)}` : "Termín je rezervovaný v Cal.com.";
+      picked.hidden = false;
+      terminBtn.textContent = "Zmeniť termín";
+      clearError(termin);
+      setTimeout(() => { calBox.hidden = true; }, 1800);
+    };
+    Cal("on", { action: "bookingSuccessfulV2", callback: done });
+    Cal("on", { action: "bookingSuccessful", callback: done });
+    Cal("on", { action: "linkFailed", callback: () => {
+      calBox.innerHTML = '<p class="cal__loading">Kalendár sa nepodarilo načítať. Napíš mi termín do správy alebo na cizsamko@gmail.com.</p>';
+    } });
+    calBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+  if (terminBtn) terminBtn.addEventListener("click", startCal);
+
+  /* odoslanie: vlastný server (FORM_API) s databázou, inak náhradne FormSubmit */
   const send = async (url, body, asJson) => {
     const r = await fetch(url, asJson
       ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
@@ -127,16 +218,16 @@
   if (form) form.addEventListener("submit", async e => {
     e.preventDefault();
     status.classList.remove("is-err");
-    if (!form.checkValidity()) {
-      status.textContent = "Vyplň meno, e-mail a správu.";
-      status.classList.add("is-err");
-      form.querySelector(":invalid").focus();
+    const first = validate();
+    if (first) {
+      status.textContent = "";
+      const target = first.id === "termin" ? terminBtn : first;
+      fieldOf(first).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      setTimeout(() => target.focus({ preventScroll: true }), reduce ? 0 : 350);
       return;
     }
     const body = Object.fromEntries(new FormData(form));
-    body.miesto = body.miesto_volba === "navrh"
-      ? `Navrhni miesto, klient je v: ${body.miesto || "neuvedené"}`
-      : (body.miesto || "neuvedené");
+    body.miesto = body.miesto_volba === "navrh" ? `Navrhni miesto, klient je v: ${body.miesto}` : body.miesto;
     delete body.miesto_volba;
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; status.textContent = "Odosielam…";
@@ -145,13 +236,14 @@
       if (api) {
         try { await send(api, body, true); }
         catch (err) {
-          if (err.status === 422 || err.status === 429) throw err;   // chyba v údajoch alebo spam, nie výpadok
+          if (err.status === 422 || err.status === 429) throw err;
           await send("https://formsubmit.co/ajax/cizsamko@gmail.com", body, false);
         }
       } else {
         await send("https://formsubmit.co/ajax/cizsamko@gmail.com", body, false);
       }
       form.reset(); updateMiesto();
+      termin.value = ""; picked.hidden = true; terminBtn.textContent = "Vybrať termín v kalendári";
       status.textContent = "Ďakujem, dopyt je odoslaný. Ozvem sa do 24 hodín.";
     } catch (err) {
       status.textContent = (err.status === 422 || err.status === 429) && err.message !== "Chyba"

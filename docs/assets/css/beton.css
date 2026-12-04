@@ -209,7 +209,7 @@ h2 {
 .contact__direct dd a:hover { text-decoration: underline; }
 
 .form { display: grid; gap: 14px; align-content: start; }
-.form label { display: grid; gap: 6px; font-weight: 500; font-size: var(--t-0); }
+.form > label { display: grid; gap: 6px; font-weight: 500; font-size: var(--t-0); }
 .form input:not([type=checkbox]), .form textarea {
   font: 400 var(--t-1)/1.4 var(--f); color: var(--grafit);
   background: var(--krieda); border: 1px solid rgba(28,31,34,.25); border-radius: 2px;
@@ -394,4 +394,37 @@ input, textarea, select, button { font-size: max(16px, 1em); }   /* iPhone nezoo
   .hero__img { height: 100svh; min-height: 0; }
   .hero__name { font-size: min(calc((100vw - 2 * var(--pad)) / 4.4), 38svh); }
   .top { position: static; }
+}
+
+/* ---------- formulár: polia, chyby, termín ---------- */
+.field { display: grid; gap: 6px; align-content: start; }
+.field > label, .field__label { font-weight: 500; font-size: var(--t-0); }
+.field .form__hint { margin: 0; }
+.field.is-invalid input:not([type=hidden]), .field.is-invalid textarea {
+  border-color: #B3261E; border-width: 2px; background: #FBEDEA;
+  box-shadow: 0 0 0 3px rgba(179,38,30,.14);
+}
+.field.is-invalid > label, .field.is-invalid .field__label { color: #8C1D18; }
+.field.is-invalid .termin { border-color: #B3261E; background: #FBEDEA; box-shadow: 0 0 0 3px rgba(179,38,30,.14); }
+.field__error { margin: 0; color: #8C1D18; font-size: var(--t-0); font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.field__error::before { content: "!"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #B3261E; color: #fff; font-size: 12px; font-weight: 800; flex: none; }
+.termin { border: 1px dashed rgba(28,31,34,.4); border-radius: 2px; padding: 16px; display: grid; gap: 12px; justify-items: start; background: var(--krieda); }
+.termin__picked { font-weight: 700; font-size: var(--t-2); margin: 0; }
+.termin__picked::first-letter { text-transform: uppercase; }
+.btn--line { background: transparent; color: var(--grafit); border: 2px solid var(--grafit); padding: 13px 20px; }
+.btn--line:hover { background: var(--grafit); color: var(--krieda); }
+.cal { border: 1px solid rgba(28,31,34,.2); background: #fff; min-height: 420px; overflow: auto; scroll-margin-top: 80px; }
+.cal__loading { padding: 24px; color: var(--siva); }
+.form .btn[type=submit] { margin-top: 4px; }
+@media (max-width: 640px) {
+  .termin .btn--line { width: 100%; text-align: center; }
+  .cal { margin: 0 calc(var(--pad) * -1); border-left: 0; border-right: 0; min-height: 520px; }
+}
+.top__mobile { display: none; }
+@media (max-width: 640px) {
+  .top__mobile { display: flex; gap: 8px; align-items: center; }
+  .top__book { text-decoration: none; font-weight: 600; font-size: var(--t-0); padding: 12px 14px; min-height: 44px; display: inline-flex; align-items: center; border: 2px solid var(--grafit); border-radius: 2px; }
+  .top__menu { background: var(--grafit); }
+  .top__nav .top__cta { display: none; }
+  section h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
 }
