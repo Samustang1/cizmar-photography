@@ -98,7 +98,7 @@ async function sendEmails(env, d, id) {
       subject: "Dostal som tvoju správu – Cizmar Photography",
       html: `<div style="font-family:Arial,sans-serif;color:#1C1F22;font-size:15px">
         <p>Ahoj ${esc(d.meno.split(" ")[0])},</p>
-        <p>ďakujem za správu. Ozvem sa do 24 hodín s cenou a celkovým časom aj s cestou. Fotenie samotné trvá najviac hodinu.</p>
+        <p>ďakujem za správu. Ozvem sa do 24 hodín a potvrdím miesto a čas. Fotenie trvá najviac hodinu a je zadarmo.</p>
         <table style="border-collapse:collapse">${table}</table>
         <p>Podmienky fotenia: https://samustang1.github.io/cizmar-photography/podmienky-fotenia.html<br>
         Ochrana osobných údajov: https://samustang1.github.io/cizmar-photography/ochrana-osobnych-udajov.html</p>

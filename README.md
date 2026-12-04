@@ -57,12 +57,15 @@ window.INSTAGRAM = "https://www.instagram.com/tvojnick/";
 Kým je prázdny, odkazy na Instagram sa na webe nezobrazia. Po vyplnení sa ukážu
 v pätičke, na stránke Fotky aj v Kontakte (ako @tvojnick).
 
-## Treba doplniť (žlté polia na webe)
+## Fotenie zadarmo (bez živnosti)
 
-Na stránkach Kontakt, Ochrana osobných údajov a Podmienky fotenia sú žlto
-zvýraznené polia „Doplniť: …“ (adresa, IČO, ceny, počet fotiek, storno lehota).
-Pred zverejnením ich treba vyplniť. Kým sú na webe ukážkové fotky, je v hlavičke
-`<meta name="robots" content="noindex">` — po výmene fotiek ho zmaž.
+Web ponúka fotenie **bez poplatku** výmenou za súhlas s použitím fotiek v portfóliu
+(nie je to podnikanie, preto na webe nie sú ceny, IČO ani údaje pre podnikateľa).
+Ak by si raz fotil za peniaze, treba živnosť (od 18 rokov) a doplniť identifikačné
+údaje, cenu a obchodné podmienky (pozri správu z právneho prieskumu).
+
+Kým sú na webe ukážkové fotky, je v hlavičke `<meta name="robots" content="noindex">`
+— po výmene fotiek ho zmaž.
 
 ## Rezervácia
 
